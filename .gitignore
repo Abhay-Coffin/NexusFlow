@@ -1,11 +1,14 @@
+
 node_modules/
-dist/
-build/
 .env
 .env.*
 !.env.example
+
+dist/
+build/
 coverage/
 .vite/
+
 .DS_Store
 Thumbs.db
 npm-debug.log*
