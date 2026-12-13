@@ -1,7 +1,12 @@
 
-/* =========================================
-   TABLET RESPONSIVENESS
-========================================= */
+/* =========================================================
+   NEXUSFLOW — RESPONSIVE STYLESHEET
+   Tablet and mobile layouts
+   ========================================================= */
+
+
+/* 1. TABLET RESPONSIVE DESIGN
+   ========================================================= */
 
 @media (max-width: 1100px) {
   .sidebar {
@@ -14,28 +19,28 @@
   }
 
   .stat-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .content-grid {
-    grid-template-columns: 1fr;
-  }
-
+  .content-grid,
   .lower-grid {
     grid-template-columns: 1fr;
   }
 }
 
-/* =========================================
-   MOBILE RESPONSIVENESS
-========================================= */
+
+/* 2. MOBILE RESPONSIVE DESIGN
+   ========================================================= */
 
 @media (max-width: 700px) {
+  /* Sidebar */
+
   .sidebar {
     position: static;
     width: auto;
     height: auto;
     padding: 13px 15px;
+
     border-right: 0;
     border-bottom: 1px solid #1d2b40;
   }
@@ -53,8 +58,8 @@
 
   .sidebar nav {
     display: flex;
-    overflow: auto;
     gap: 4px;
+    overflow-x: auto;
   }
 
   .nav-item {
@@ -66,10 +71,16 @@
     font-size: 10px;
   }
 
+
+  /* Main content */
+
   .main {
     margin: 0;
     padding: 0 14px 18px;
   }
+
+
+  /* Topbar */
 
   .topbar {
     height: 75px;
@@ -83,8 +94,24 @@
     font-size: 7px;
   }
 
+  .top-actions {
+    gap: 7px;
+  }
+
+  .connection-pill {
+    padding: 8px;
+    font-size: 0;
+  }
+
+  .connection-pill svg {
+    width: 15px;
+  }
+
+
+  /* Welcome section */
+
   .welcome-row {
-    align-items: start;
+    align-items: flex-start;
     gap: 10px;
   }
 
@@ -93,8 +120,8 @@
   }
 
   .welcome-row p {
-    font-size: 9px;
     max-width: 240px;
+    font-size: 9px;
   }
 
   .date-chip {
@@ -102,18 +129,25 @@
     white-space: nowrap;
   }
 
+
+  /* Dashboard cards */
+
   .stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
   }
 
   .stat-card {
-    padding: 13px;
     min-height: 125px;
+    padding: 13px;
   }
 
   .stat-value {
     font-size: 22px;
   }
+
+
+  /* Panels and charts */
 
   .panel {
     padding: 13px;
@@ -123,39 +157,15 @@
     font-size: 12px;
   }
 
+
+  /* Rules */
+
   .rule-grid {
     grid-template-columns: 1fr;
   }
 
-  .footer {
-    font-size: 7px;
-  }
 
-  .top-actions {
-    gap: 7px;
-  }
-
-  .connection-pill {
-    font-size: 0;
-    padding: 8px;
-  }
-
-  .connection-pill svg {
-    width: 15px;
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .form-grid label.full,
-  .form-actions {
-    grid-column: auto;
-  }
-
-  .page-panel {
-    margin-top: 16px;
-  }
+  /* Alerts */
 
   .alert-actions {
     max-width: 88px;
@@ -167,5 +177,28 @@
 
   .alert-info p {
     line-height: 1.4;
+  }
+
+
+  /* Forms and modals */
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-grid label.full,
+  .form-actions {
+    grid-column: auto;
+  }
+
+
+  /* Footer and pages */
+
+  .footer {
+    font-size: 7px;
+  }
+
+  .page-panel {
+    margin-top: 16px;
   }
 }
