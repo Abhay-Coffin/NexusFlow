@@ -640,3 +640,403 @@
   background: rgba(34, 197, 94, 0.07);
 }
 
+/* 9. PRIMARY SUBMIT BUTTON */
+
+.auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 51px;
+  margin-top: 27px;
+  padding: 12px 18px;
+
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  border-radius: 10px;
+
+  color: #05200f;
+
+  background: linear-gradient(
+    135deg,
+    #22c55e,
+    #16a34a
+  );
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    transform var(--auth-transition),
+    box-shadow var(--auth-transition),
+    filter var(--auth-transition);
+}
+
+.auth-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+
+  filter: brightness(1.08);
+
+  box-shadow:
+    0 8px 25px rgba(34, 197, 94, 0.19),
+    0 0 15px rgba(34, 197, 94, 0.08);
+}
+
+.auth-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.auth-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.auth-submit svg {
+  transition: transform var(--auth-transition);
+}
+
+.auth-submit:hover:not(:disabled) svg {
+  transform: translateX(4px);
+}
+
+/* 10. BOTTOM LINKS */
+
+.auth-bottom-text {
+  margin-top: 25px;
+
+  color: #8b9aaf;
+
+  text-align: center;
+  font-size: 12px;
+}
+
+.auth-bottom-text button {
+  margin-left: 5px;
+  padding: 2px;
+
+  border: none;
+
+  color: var(--auth-primary-hover);
+  background: transparent;
+
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.auth-bottom-text button:hover {
+  text-decoration: underline;
+}
+
+/* Security note */
+
+.auth-security-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 35px;
+
+  color: #6f8096;
+
+  font-size: 10px;
+  text-align: center;
+}
+
+.auth-security-note svg {
+  flex-shrink: 0;
+  color: var(--auth-primary);
+}
+
+/* 11. AUTHENTICATION LOADING SCREEN */
+
+.auth-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+
+  min-height: 100vh;
+  width: 100%;
+
+  color: var(--auth-text-secondary);
+  background: var(--auth-bg);
+
+  font-family: "DM Sans", sans-serif;
+}
+
+.auth-loading p {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+}
+
+.auth-loading-spinner {
+  width: 42px;
+  height: 42px;
+
+  border: 3px solid #253247;
+  border-top-color: var(--auth-primary);
+  border-radius: 50%;
+
+  animation: auth-spin 0.8s linear infinite;
+}
+
+@keyframes auth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 12. AUTHENTICATED DASHBOARD ACCOUNT BAR */
+
+.nexus-authenticated {
+  min-height: 100vh;
+  background: #080e1a;
+}
+
+.nexus-account-bar {
+  position: relative;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  min-height: 50px;
+  padding: 8px 24px;
+
+  border-bottom: 1px solid var(--auth-border);
+
+  color: var(--auth-text-secondary);
+  background: #0d1421;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+}
+
+.nexus-account-bar > div {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.nexus-account-bar strong {
+  color: #e8edf7;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nexus-account-status {
+  width: 8px;
+  height: 8px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: var(--auth-primary);
+
+  box-shadow: 0 0 9px rgba(34, 197, 94, 0.7);
+}
+
+.nexus-logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 34px;
+  padding: 7px 15px;
+
+  border: 1px solid #344257;
+  border-radius: 8px;
+
+  color: #d6dfeb;
+  background: #111c2b;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: var(--auth-transition);
+}
+
+.nexus-logout-button:hover {
+  border-color: var(--auth-primary);
+  color: var(--auth-primary-hover);
+  background: rgba(34, 197, 94, 0.07);
+}
+
+/* 13. TABLET RESPONSIVENESS */
+
+@media (max-width: 1000px) {
+  .auth-layout {
+    max-width: 900px;
+    grid-template-columns: 0.95fr 1fr;
+  }
+
+  .auth-brand-panel {
+    padding: 42px 32px;
+  }
+
+  .auth-form-panel {
+    padding: 45px 35px;
+  }
+
+  .auth-brand-content h1 {
+    font-size: 52px;
+  }
+
+  .auth-brand-content > p {
+    font-size: 13px;
+  }
+}
+
+/* 14. MOBILE / COMPACT LAYOUT */
+
+@media (max-width: 760px) {
+  .auth-page {
+    padding: 25px 16px;
+  }
+
+  .auth-layout {
+    display: block;
+
+    max-width: 500px;
+    min-height: auto;
+  }
+
+  .auth-brand-panel {
+    display: none;
+  }
+
+  .auth-form-panel {
+    display: block;
+    padding: 38px 32px;
+  }
+
+  .auth-mobile-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+
+    margin-bottom: 35px;
+
+    color: var(--auth-primary);
+
+    font-size: 17px;
+    letter-spacing: 2px;
+  }
+
+  .auth-mobile-brand svg {
+    width: 27px;
+    height: 27px;
+  }
+
+  .auth-form-container {
+    max-width: 100%;
+  }
+}
+
+/* 15. SMALL MOBILE DEVICES */
+
+@media (max-width: 480px) {
+  .auth-page {
+    align-items: flex-start;
+    padding: 14px 10px;
+  }
+
+  .auth-layout {
+    border-radius: 15px;
+  }
+
+  .auth-form-panel {
+    padding: 28px 20px;
+  }
+
+  .auth-mobile-brand {
+    margin-bottom: 27px;
+  }
+
+  .auth-form-heading {
+    margin-bottom: 23px;
+  }
+
+  .auth-form-heading h2 {
+    font-size: 23px;
+  }
+
+  .auth-form-heading p {
+    font-size: 12px;
+  }
+
+  .auth-mode-switch {
+    margin-bottom: 24px;
+  }
+
+  .auth-field {
+    margin-bottom: 18px;
+  }
+
+  .auth-security-note {
+    margin-top: 28px;
+    font-size: 9px;
+  }
+
+  .nexus-account-bar {
+    padding: 8px 12px;
+  }
+
+  .nexus-account-bar > div {
+    gap: 7px;
+  }
+
+  .nexus-account-bar strong {
+    max-width: 115px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nexus-logout-button {
+    padding: 7px 11px;
+  }
+}
+
+/* 16. ACCESSIBILITY */
+
+.auth-mode-switch button:focus-visible,
+.auth-submit:focus-visible,
+.auth-password-toggle:focus-visible,
+.auth-bottom-text button:focus-visible,
+.nexus-logout-button:focus-visible {
+  outline: 2px solid var(--auth-primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-layout,
+  .auth-message,
+  .auth-loading-spinner {
+    animation: none;
+  }
+
+  .auth-submit,
+  .auth-input-wrapper,
+  .auth-mode-switch button,
+  .nexus-logout-button {
+    transition: none;
+  }
+}
